@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vivekverma1993.github.io/vivek-verma/sitemap-index.xml

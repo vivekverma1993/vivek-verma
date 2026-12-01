@@ -1,0 +1,30 @@
+---
+import { nav, site } from '../data/site';
+import { withBase } from '../utils/paths';
+
+interface Props {
+  homeHref?: string;
+}
+
+const { homeHref = withBase('/#top') } = Astro.props;
+---
+
+<nav class="flex items-baseline justify-between gap-4 border-b border-line py-[1.35rem] font-ui text-[0.8rem] tracking-[0.04em]" aria-label="Primary">
+  <a
+    class="text-[0.72rem] font-medium uppercase tracking-[0.08em] text-ink no-underline hover:text-accent"
+    href={homeHref}
+  >
+    {site.name}
+  </a>
+  <ul class="m-0 flex list-none flex-wrap gap-x-5 gap-y-1.5 p-0">
+    {
+      nav.map((item) => (
+        <li>
+          <a class="text-muted no-underline hover:text-ink" href={withBase(`/${item.href.replace(/^\//, '')}`)}>
+            {item.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>

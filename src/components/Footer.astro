@@ -1,0 +1,10 @@
+---
+import { footer, site } from '../data/site';
+---
+
+<footer
+  class="flex flex-wrap justify-between gap-4 border-t border-line py-5 pb-8 font-ui text-[0.75rem] text-muted"
+>
+  <span>{footer.line}</span>
+  <span>© {new Date().getFullYear()} {site.name}</span>
+</footer>

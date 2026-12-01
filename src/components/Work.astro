@@ -1,0 +1,75 @@
+---
+import { experiences, statusLabel } from '../data/site';
+
+function featureTitle(item: (typeof experiences)[number]): string {
+  if (item.status === 'featured') return item.company;
+  if (item.status === 'now') return `${item.role} at ${item.company}`;
+  return item.role;
+}
+---
+
+<section id="work" class="py-14" aria-labelledby="work-heading">
+  <div class="mb-8 flex flex-wrap items-baseline justify-between gap-4">
+    <div>
+      <p class="section-label">Selected work</p>
+      <h2
+        id="work-heading"
+        class="m-0 font-display text-[clamp(1.75rem,3vw,2.35rem)] font-semibold tracking-[-0.02em]"
+      >
+        Experience, as features
+      </h2>
+    </div>
+  </div>
+
+  {
+    experiences.map((item) => {
+      const title = featureTitle(item);
+      return (
+        <article
+          class:list={[
+            'grid gap-5 border-t border-line py-8 md:grid-cols-[8rem_1fr] md:gap-8',
+            item.status === 'featured' &&
+              'border-t-2 border-t-ink border-b border-b-line bg-panel px-4 py-8 md:grid-cols-[10rem_1fr] md:px-8 md:py-10',
+          ]}
+        >
+          <div class="font-ui text-[0.75rem] uppercase leading-[1.5] tracking-[0.06em] text-muted">
+            <strong class="mb-1.5 block font-medium tracking-[0.1em] text-accent">
+              {statusLabel[item.status]}
+            </strong>
+            {item.status === 'featured' ? item.role : item.company}
+          </div>
+          <div>
+            <h3
+              class:list={[
+                'mb-2.5 font-display font-semibold tracking-[-0.02em]',
+                item.status === 'featured'
+                  ? 'text-[clamp(1.7rem,3vw,2.25rem)]'
+                  : 'text-[clamp(1.4rem,2.5vw,1.85rem)]',
+              ]}
+            >
+              {item.url ? (
+                <a
+                  class="text-ink no-underline hover:text-accent"
+                  href={item.url}
+                  rel="noopener noreferrer"
+                >
+                  {title}
+                </a>
+              ) : (
+                title
+              )}
+            </h3>
+            <p
+              class:list={[
+                'm-0 max-w-[38rem]',
+                item.status === 'featured' ? 'text-[1.12rem] text-ink' : 'text-[1.05rem] text-muted',
+              ]}
+            >
+              {item.summary}
+            </p>
+          </div>
+        </article>
+      );
+    })
+  }
+</section>
