@@ -1,75 +1,35 @@
 ---
-import { experiences, statusLabel } from '../data/site';
-
-function featureTitle(item: (typeof experiences)[number]): string {
-  if (item.status === 'featured') return item.company;
-  if (item.status === 'now') return `${item.role} at ${item.company}`;
-  return item.role;
-}
+import { experiences } from '../data/site';
 ---
 
-<section id="work" class="py-14" aria-labelledby="work-heading">
-  <div class="mb-8 flex flex-wrap items-baseline justify-between gap-4">
-    <div>
-      <p class="section-label">Selected work</p>
-      <h2
-        id="work-heading"
-        class="m-0 font-display text-[clamp(1.75rem,3vw,2.35rem)] font-semibold tracking-[-0.02em]"
-      >
-        Experience, as features
-      </h2>
-    </div>
-  </div>
+<section id="work" class="border-t border-line py-12 md:py-16" aria-labelledby="work-heading">
+  <h2 id="work-heading" class="section-label">Selected work</h2>
 
-  {
-    experiences.map((item) => {
-      const title = featureTitle(item);
-      return (
-        <article
-          class:list={[
-            'grid gap-5 border-t border-line py-8 md:grid-cols-[8rem_1fr] md:gap-8',
-            item.status === 'featured' &&
-              'border-t-2 border-t-ink border-b border-b-line bg-panel px-4 py-8 md:grid-cols-[10rem_1fr] md:px-8 md:py-10',
-          ]}
-        >
-          <div class="font-ui text-[0.75rem] uppercase leading-[1.5] tracking-[0.06em] text-muted">
-            <strong class="mb-1.5 block font-medium tracking-[0.1em] text-accent">
-              {statusLabel[item.status]}
-            </strong>
-            {item.status === 'featured' ? item.role : item.company}
-          </div>
+  <ul class="m-0 list-none p-0">
+    {
+      experiences.map((item) => (
+        <li class="grid gap-2 border-t border-line py-7 first:border-t-0 first:pt-0 md:grid-cols-[minmax(11rem,0.38fr)_1fr] md:gap-10 md:py-8">
           <div>
-            <h3
-              class:list={[
-                'mb-2.5 font-display font-semibold tracking-[-0.02em]',
-                item.status === 'featured'
-                  ? 'text-[clamp(1.7rem,3vw,2.25rem)]'
-                  : 'text-[clamp(1.4rem,2.5vw,1.85rem)]',
-              ]}
-            >
+            <p class="m-0 font-sans text-[1.05rem] font-medium tracking-[-0.015em] text-ink">
               {item.url ? (
                 <a
                   class="text-ink no-underline hover:text-accent"
                   href={item.url}
                   rel="noopener noreferrer"
                 >
-                  {title}
+                  {item.role}
                 </a>
               ) : (
-                title
+                item.role
               )}
-            </h3>
-            <p
-              class:list={[
-                'm-0 max-w-[38rem]',
-                item.status === 'featured' ? 'text-[1.12rem] text-ink' : 'text-[1.05rem] text-muted',
-              ]}
-            >
-              {item.summary}
             </p>
+            <p class="mt-1 mb-0 text-[0.9rem] text-muted">{item.company}</p>
           </div>
-        </article>
-      );
-    })
-  }
+          <p class="m-0 max-w-[36rem] text-[1.02rem] leading-[1.55] text-muted md:pt-0.5">
+            {item.summary}
+          </p>
+        </li>
+      ))
+    }
+  </ul>
 </section>

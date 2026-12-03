@@ -1,51 +1,28 @@
 ---
-import { hero, site } from '../data/site';
+import { hero } from '../data/site';
 import { withBase } from '../utils/paths';
 ---
 
-<header
-  id="top"
-  class="grid gap-8 border-b border-ink py-14 md:grid-cols-[1.35fr_0.65fr] md:items-end md:gap-12 md:pb-[3.25rem] md:pt-[4.5rem]"
->
-  <div>
-    <p class="mb-5 font-ui text-[0.7rem] font-medium uppercase tracking-[0.16em] text-accent">
-      {hero.kicker}
-    </p>
-    <h1
-      class="mb-6 max-w-[11ch] font-display text-[clamp(2.8rem,8vw,5.6rem)] font-semibold leading-[0.95] tracking-[-0.035em]"
-    >
-      {hero.heading}
-    </h1>
-    <p
-      class="m-0 max-w-[22ch] font-body text-[clamp(1.2rem,2.2vw,1.45rem)] font-normal italic leading-[1.4] text-ink"
-    >
-      {hero.deck}
-    </p>
-  </div>
-
-  <aside
-    class="flex flex-col justify-end border-t border-line pt-5 font-ui text-[0.9rem] leading-[1.55] text-muted md:border-l md:border-t-0 md:self-stretch md:pt-0 md:pl-7"
+<header id="top" class="pb-16 pt-6 md:pb-24 md:pt-14">
+  <h1
+    class="reveal m-0 max-w-[12ch] font-display text-[clamp(3.25rem,11vw,5.75rem)] font-semibold leading-[0.95] tracking-[-0.035em] text-ink"
   >
+    {hero.heading}
+  </h1>
+
+  <p
+    class="reveal reveal-delay-1 mt-8 m-0 max-w-[38rem] text-[clamp(1.05rem,2vw,1.2rem)] leading-[1.55] text-muted"
+  >
+    {hero.signal}
+  </p>
+
+  <p class="reveal reveal-delay-2 mt-9 mb-0 flex flex-wrap gap-x-7 gap-y-3 font-sans text-[0.95rem]">
     {
-      site.photo ? (
-        <img
-          src={withBase(site.photo)}
-          alt={`Portrait of ${site.name}`}
-          class="mb-5 aspect-[4/5] w-full max-w-[11rem] object-cover"
-          width="176"
-          height="220"
-          loading="eager"
-        />
-      ) : (
-        <div
-          class="mb-5 flex aspect-[4/5] w-full max-w-[11rem] items-end border border-dashed border-line bg-panel p-3 font-ui text-[0.68rem] uppercase tracking-[0.12em] text-muted"
-          aria-label="Photo placeholder"
-        >
-          Photo slot
-        </div>
-      )
+      hero.ctas.map((cta) => (
+        <a class="cta-link" href={withBase(`/${cta.href.replace(/^\//, '')}`)}>
+          {cta.label}
+        </a>
+      ))
     }
-    <div class="mb-4 h-0.5 w-10 bg-accent" aria-hidden="true"></div>
-    <p class="m-0">{hero.aside}</p>
-  </aside>
+  </p>
 </header>
