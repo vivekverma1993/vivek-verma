@@ -4,36 +4,23 @@ import { thinking } from '../data/site';
 
 <section
   id="thinking"
-  class="border-t border-line py-14"
+  class="border-t border-line py-12 md:py-16"
   aria-labelledby="thinking-heading"
 >
-  <div class="mb-10 grid gap-6 md:grid-cols-[0.85fr_1.15fr] md:items-end">
-    <div>
-      <p class="section-label">{thinking.label}</p>
-      <h2
-        id="thinking-heading"
-        class="m-0 font-display text-[clamp(1.75rem,3vw,2.35rem)] font-semibold tracking-[-0.02em]"
-      >
-        {thinking.heading}
-      </h2>
-    </div>
-  </div>
+  <h2 id="thinking-heading" class="section-label">{thinking.label}</h2>
 
-  <ol class="m-0 grid list-none gap-0 p-0">
+  <ul class="m-0 list-none p-0">
     {
-      thinking.items.map((item, index) => (
-        <li class="grid gap-3 border-t border-line py-7 md:grid-cols-[6rem_1fr] md:gap-8">
-          <span class="font-ui text-[0.75rem] uppercase tracking-[0.1em] text-accent">
-            {String(index + 1).padStart(2, '0')}
-          </span>
-          <div>
-            <h3 class="mb-2 font-display text-[clamp(1.25rem,2vw,1.55rem)] font-semibold tracking-[-0.02em]">
-              {item.title}
-            </h3>
-            <p class="m-0 max-w-[36rem] text-[1.05rem] text-muted">{item.note}</p>
-          </div>
+      thinking.items.map((item) => (
+        <li class="border-t border-line py-6 first:border-t-0 first:pt-0 md:py-7">
+          <p class="m-0 font-sans text-[1.05rem] font-medium tracking-[-0.015em] text-ink">
+            {item.title}
+          </p>
+          <p class="mt-2 mb-0 max-w-[36rem] text-[1.02rem] leading-[1.55] text-muted">
+            {item.note}
+          </p>
         </li>
       ))
     }
-  </ol>
+  </ul>
 </section>

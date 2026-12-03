@@ -8,15 +8,15 @@ import { withBase } from '../utils/paths';
 <BaseLayout title="Page not found" description="This page does not exist on Vivek Verma’s portfolio." canonicalPath="/404/">
   <div class="site-shell">
     <Nav />
-    <main id="main" class="border-b border-ink py-20">
+    <main id="main" class="border-b border-line py-20">
       <p class="section-label">404</p>
-      <h1 class="mb-5 max-w-[12ch] font-display text-[clamp(2.4rem,6vw,4rem)] font-semibold leading-[0.95] tracking-[-0.03em]">
-        This page wandered off.
+      <h1 class="mb-5 max-w-[14ch] font-display text-[clamp(2.4rem,6vw,3.75rem)] font-semibold leading-[0.98] tracking-[-0.03em]">
+        Page not found.
       </h1>
-      <p class="mb-8 max-w-[34ch] text-muted">
+      <p class="mb-8 max-w-[32ch] text-muted">
         The link may be outdated, or the note has not been published yet.
       </p>
-      <a class="font-ui text-[0.9rem] text-ink no-underline border-b border-accent pb-0.5" href={withBase('/')}>
+      <a class="cta-link font-sans text-[0.95rem]" href={withBase('/')}>
         Back to the portfolio
       </a>
     </main>

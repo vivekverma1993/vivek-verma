@@ -9,18 +9,21 @@ interface Props {
 const { homeHref = withBase('/#top') } = Astro.props;
 ---
 
-<nav class="flex items-baseline justify-between gap-4 border-b border-line py-[1.35rem] font-ui text-[0.8rem] tracking-[0.04em]" aria-label="Primary">
-  <a
-    class="text-[0.72rem] font-medium uppercase tracking-[0.08em] text-ink no-underline hover:text-accent"
-    href={homeHref}
-  >
-    {site.name}
+<nav
+  class="flex items-baseline justify-between gap-4 py-8 font-sans text-[0.9rem]"
+  aria-label="Primary"
+>
+  <a class="text-ink no-underline hover:text-accent" href={homeHref}>
+    {site.shortName}
   </a>
-  <ul class="m-0 flex list-none flex-wrap gap-x-5 gap-y-1.5 p-0">
+  <ul class="m-0 flex list-none flex-wrap justify-end gap-x-6 gap-y-1.5 p-0">
     {
       nav.map((item) => (
         <li>
-          <a class="text-muted no-underline hover:text-ink" href={withBase(`/${item.href.replace(/^\//, '')}`)}>
+          <a
+            class="text-muted no-underline hover:text-ink"
+            href={withBase(`/${item.href.replace(/^\//, '')}`)}
+          >
             {item.label}
           </a>
         </li>
